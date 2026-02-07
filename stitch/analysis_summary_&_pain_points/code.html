@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analysis Summary &amp; Pain Points</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display text-slate-900 dark:text-slate-100 overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4">
+<div class="size-8 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">analytics</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">PainSignal</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="hidden md:flex items-center gap-9">
+<a class="text-slate-900 dark:text-slate-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Analysis</a>
+<a class="text-slate-900 dark:text-slate-200 text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Settings</a>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-blue-600 transition-colors shadow-sm">
+<span class="truncate">Log Out</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center py-8 px-6 md:px-12 lg:px-20 w-full max-w-[1400px] mx-auto">
+<!-- Header & Summary Section -->
+<div class="w-full flex flex-col gap-8 mb-10">
+<!-- Title and Primary Stats -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-slate-200 dark:border-slate-800 pb-6">
+<div class="flex flex-col gap-2">
+<h1 class="text-slate-900 dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">
+                        What People Are Struggling With
+                    </h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal">
+                        Analysis based on 452 discussion threads across 3 platforms.
+                    </p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-end px-4 py-2 bg-white dark:bg-slate-800 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm">
+<span class="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Total Analyzed</span>
+<span class="text-2xl font-bold text-slate-900 dark:text-white">1,240 posts</span>
+</div>
+<button class="flex items-center gap-2 px-4 py-2.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 transition-all text-sm font-medium shadow-sm">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                        Export Report
+                    </button>
+</div>
+</div>
+<!-- AI Insight Box -->
+<div class="w-full bg-gradient-to-r from-primary/10 to-transparent p-1 rounded-xl">
+<div class="bg-white dark:bg-slate-900 border border-primary/20 rounded-lg p-6 flex flex-col md:flex-row gap-6 items-start shadow-sm">
+<div class="shrink-0 p-3 bg-primary/10 rounded-full text-primary">
+<span class="material-symbols-outlined text-3xl">auto_awesome</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            AI Insight Summary
+                            <span class="px-2 py-0.5 rounded-full bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 text-xs font-bold uppercase tracking-wide">High Confidence</span>
+</h3>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl">
+                            Users are consistently reporting friction during the checkout flow, specifically regarding third-party integrations. However, satisfaction with the core editing features remains high. Most complaints center around payment failures for international cards, which constitutes 40% of the negative sentiment in the 'Payments' theme.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Split Layout: Pain Points vs Themes -->
+<div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- LEFT COLUMN: Pain Points List (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">Identified Pain Points</h2>
+<div class="flex gap-2">
+<select class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-sm rounded-lg focus:ring-primary focus:border-primary block p-2">
+<option>Sort by Frequency</option>
+<option>Sort by Severity</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Item 1: High Priority -->
+<div class="group bg-white dark:bg-slate-900 p-5 rounded-xl border-l-4 border-l-red-500 border-y border-r border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg group-hover:text-primary transition-colors">Can't export to PDF without crashing</h3>
+<span class="px-2.5 py-1 rounded-full bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-xs font-bold uppercase tracking-wide">High Freq</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-4 line-clamp-2">"Every time I try to hit the export button on a large file, the whole app freezes. I've lost work twice now because of this..."</p>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">group</span>
+                                Designers
+                            </span>
+<span class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">devices</span>
+                                Mac OS
+                            </span>
+<span class="ml-auto text-xs text-slate-400 dark:text-slate-500 font-medium">124 mentions</span>
+</div>
+</div>
+<!-- Item 2: Med Priority -->
+<div class="group bg-white dark:bg-slate-900 p-5 rounded-xl border-l-4 border-l-yellow-500 border-y border-r border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg group-hover:text-primary transition-colors">Login session times out too fast</h3>
+<span class="px-2.5 py-1 rounded-full bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 text-xs font-bold uppercase tracking-wide">Med Freq</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-4 line-clamp-2">"It's annoying to have to log back in every 30 minutes. Can we extend the session duration?"</p>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">group</span>
+                                All Users
+                            </span>
+<span class="ml-auto text-xs text-slate-400 dark:text-slate-500 font-medium">86 mentions</span>
+</div>
+</div>
+<!-- Item 3: Low Priority -->
+<div class="group bg-white dark:bg-slate-900 p-5 rounded-xl border-l-4 border-l-slate-300 border-y border-r border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg group-hover:text-primary transition-colors">Dark mode toggle is hidden</h3>
+<span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-bold uppercase tracking-wide">Low Freq</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-4 line-clamp-2">"Took me forever to find where to switch themes. It should be in the top bar."</p>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">group</span>
+                                Power Users
+                            </span>
+<span class="ml-auto text-xs text-slate-400 dark:text-slate-500 font-medium">23 mentions</span>
+</div>
+</div>
+<!-- Item 4: High Priority -->
+<div class="group bg-white dark:bg-slate-900 p-5 rounded-xl border-l-4 border-l-red-500 border-y border-r border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg group-hover:text-primary transition-colors">International cards declined</h3>
+<span class="px-2.5 py-1 rounded-full bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-xs font-bold uppercase tracking-wide">High Freq</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-4 line-clamp-2">"My VISA from Germany keeps getting rejected. I called my bank and they said the issue is on your end."</p>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">group</span>
+                                Enterprise
+                            </span>
+<span class="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-xs font-medium">
+<span class="material-symbols-outlined text-[16px]">public</span>
+                                EU Region
+                            </span>
+<span class="ml-auto text-xs text-slate-400 dark:text-slate-500 font-medium">98 mentions</span>
+</div>
+</div>
+</div>
+<div class="flex justify-center mt-4">
+<button class="text-primary text-sm font-bold hover:underline">Load more pain points</button>
+</div>
+</div>
+<!-- RIGHT COLUMN: Themes Grouping (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">Dominant Themes</h2>
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Theme Card 1 -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Payments</h3>
+</div>
+<span class="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-md">32% of total</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mb-4">
+<div class="bg-blue-500 h-1.5 rounded-full" style="width: 65%"></div>
+</div>
+<ul class="space-y-3">
+<li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-red-500 text-[18px] mt-0.5">error</span>
+<span>International card failures (High Impact)</span>
+</li>
+<li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-yellow-500 text-[18px] mt-0.5">warning</span>
+<span>Confusing invoice download UI</span>
+</li>
+<li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-slate-400 text-[18px] mt-0.5">remove</span>
+<span>Currency conversion rates</span>
+</li>
+</ul>
+<button class="w-full mt-5 py-2 text-sm font-semibold text-primary bg-primary/5 hover:bg-primary/10 rounded-lg transition-colors">View Theme Analysis</button>
+</div>
+<!-- Theme Card 2 -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 rounded-lg">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Performance</h3>
+</div>
+<span class="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-md">24% of total</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mb-4">
+<div class="bg-purple-500 h-1.5 rounded-full" style="width: 45%"></div>
+</div>
+<ul class="space-y-3">
+<li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-red-500 text-[18px] mt-0.5">error</span>
+<span>PDF Export Crashes</span>
+</li>
+<li class="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-slate-400 text-[18px] mt-0.5">remove</span>
+<span>Slow dashboard loading times</span>
+</li>
+</ul>
+<button class="w-full mt-5 py-2 text-sm font-semibold text-primary bg-primary/5 hover:bg-primary/10 rounded-lg transition-colors">View Theme Analysis</button>
+</div>
+<!-- Theme Card 3 -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm opacity-80 hover:opacity-100 transition-opacity">
+<div class="flex justify-between items-center mb-4">
+<div class="flex items-center gap-3">
+<div class="p-2 bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 rounded-lg">
+<span class="material-symbols-outlined">design_services</span>
+</div>
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">UX/UI</h3>
+</div>
+<span class="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-md">15% of total</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 mb-4">
+<div class="bg-orange-500 h-1.5 rounded-full" style="width: 25%"></div>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400">Issues related to navigation structure, dark mode visibility, and mobile responsiveness.</p>
+<button class="w-full mt-5 py-2 text-sm font-semibold text-primary bg-primary/5 hover:bg-primary/10 rounded-lg transition-colors">View Theme Analysis</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PainSignal - Export &amp; Report Paywall</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.25rem", 
+              "lg": "0.5rem", 
+              "xl": "0.75rem", 
+              "2xl": "1rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        .blur-masked {
+            mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display antialiased overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-3 z-20 shrink-0">
+<div class="flex items-center gap-4">
+<div class="size-8 text-primary flex items-center justify-center bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">vital_signs</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">PainSignal</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<button class="hidden sm:flex h-9 items-center justify-center rounded-lg px-4 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                Support
+            </button>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-slate-900 dark:text-white">Alex Morgan</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Basic Plan</p>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 border-2 border-slate-200 dark:border-slate-700" data-alt="User profile picture of a man smiling" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuADzRL-rD3ZTVb0J9p_hZtxDk4fHx7SJh1XEZo6zSdTgzBZtvPzEbJ9VTB4Cg1ISslY-foFFwlPKrZ9Bz3SaDf4SNlVUpqmC2y_JIi34WRgq_3vF5BxrYLk77PuAOGXNlsGyJZ2JDOEsogAyoFUVL26XW-NYXtnybRCeLi61FjBAG946NDeuDYhWQTT0pmU5ow30JJFf54vROsKRYZhB2V3WTL0qo_afpPJ69BSkpDSf9Lk3ESEF_cthtkZIZyKGJ5cQm_MblJWj-WS");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<div class="flex flex-1 overflow-hidden relative">
+<!-- Sticky Sidebar (Left on desktop, but layout requested right, let's stick to standard dashboard left or context right. User requested Sticky Side Panel. Let's put it on the right as a Context Panel for 'Export' actions) -->
+<!-- Actually, user asked for "Sticky side panel contains 'Export PDF'..." and "Overlaid on the lower half". Let's do a main content area with a right sidebar. -->
+<main class="flex-1 relative overflow-y-auto bg-slate-50 dark:bg-background-dark p-6 md:p-10 scroll-smooth">
+<div class="max-w-4xl mx-auto flex flex-col gap-8 pb-32">
+<!-- Report Header -->
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">Draft</span>
+<span class="text-slate-500 dark:text-slate-400 text-sm">Generated on Oct 24, 2023</span>
+</div>
+<h1 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white">Monthly Pain Analysis</h1>
+<p class="text-slate-500 dark:text-slate-400">Patient ID: #8492-AC • Dr. Sarah Jenkins</p>
+</div>
+</div>
+<!-- Report Content (Blurred/Obscured at bottom) -->
+<div class="flex flex-col gap-6 relative">
+<!-- Visible Top Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Stat Card 1 -->
+<div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex items-center gap-2 mb-2 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">ecg_heart</span>
+<span class="text-sm font-medium">Avg. Intensity</span>
+</div>
+<p class="text-3xl font-bold text-slate-900 dark:text-white">7.2 <span class="text-sm font-normal text-slate-400">/ 10</span></p>
+<div class="mt-3 h-1.5 w-full bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-red-500 w-[72%]"></div>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex items-center gap-2 mb-2 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+<span class="text-sm font-medium">Peak Time</span>
+</div>
+<p class="text-3xl font-bold text-slate-900 dark:text-white">08:00 <span class="text-sm font-normal text-slate-400">PM</span></p>
+<p class="text-xs text-red-500 mt-1 flex items-center">
+<span class="material-symbols-outlined text-[16px] mr-1">trending_up</span>
+                                +2hrs vs last week
+                            </p>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex items-center gap-2 mb-2 text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">medication</span>
+<span class="text-sm font-medium">Relief Efficacy</span>
+</div>
+<p class="text-3xl font-bold text-slate-900 dark:text-white">Low</p>
+<p class="text-xs text-slate-500 mt-1">Requires adjustment</p>
+</div>
+</div>
+<!-- Chart Section (Partially blurred) -->
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm relative overflow-hidden group">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-semibold text-slate-900 dark:text-white">Symptom Correlation</h3>
+<div class="flex gap-2">
+<div class="w-20 h-4 bg-slate-100 dark:bg-slate-700 rounded"></div>
+<div class="w-12 h-4 bg-slate-100 dark:bg-slate-700 rounded"></div>
+</div>
+</div>
+<!-- Fake Chart Bars -->
+<div class="flex items-end justify-between h-48 gap-2 px-2 blur-[2px] opacity-60 select-none">
+<div class="w-full bg-blue-100 dark:bg-blue-900/30 rounded-t h-[40%]"></div>
+<div class="w-full bg-blue-200 dark:bg-blue-800/30 rounded-t h-[65%]"></div>
+<div class="w-full bg-blue-300 dark:bg-blue-700/30 rounded-t h-[50%]"></div>
+<div class="w-full bg-blue-400 dark:bg-blue-600/30 rounded-t h-[80%]"></div>
+<div class="w-full bg-blue-500 dark:bg-blue-500/30 rounded-t h-[60%]"></div>
+<div class="w-full bg-blue-600 dark:bg-blue-400/30 rounded-t h-[90%]"></div>
+<div class="w-full bg-blue-500 dark:bg-blue-500/30 rounded-t h-[75%]"></div>
+</div>
+<!-- Detailed Text (Heavily Blurred / Faded) -->
+<div class="mt-8 space-y-4 blur-sm opacity-50 select-none">
+<div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-3/4"></div>
+<div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-full"></div>
+<div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-5/6"></div>
+<div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-4/5"></div>
+<div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-full"></div>
+</div>
+<!-- Gradient Overlay to hide bottom -->
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-white dark:via-slate-900/50 dark:to-background-dark z-10"></div>
+</div>
+</div>
+</div>
+<!-- Paywall Modal Overlay -->
+<div class="absolute inset-0 z-30 flex items-center justify-center p-4">
+<div class="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-700 max-w-md w-full overflow-hidden flex flex-col animate-in fade-in zoom-in duration-300">
+<!-- Modal Header -->
+<div class="bg-slate-50 dark:bg-slate-900/50 p-6 border-b border-slate-100 dark:border-slate-700 text-center">
+<div class="size-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-[28px]">lock</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Unlock Full Report</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                            Get instant access to your complete pain analysis, actionable insights, and exportable PDF format.
+                        </p>
+</div>
+<!-- Pricing Options -->
+<div class="p-6 flex flex-col gap-4">
+<!-- Option 1 -->
+<label class="relative flex items-start p-4 rounded-xl border border-slate-200 dark:border-slate-600 cursor-pointer hover:border-primary/50 transition-colors group">
+<input class="mt-1 w-4 h-4 text-primary border-slate-300 focus:ring-primary dark:bg-slate-700 dark:border-slate-500" name="pricing" type="radio"/>
+<div class="ml-3 flex-1">
+<div class="flex justify-between items-center">
+<span class="font-semibold text-slate-900 dark:text-white">Single Report</span>
+<span class="font-bold text-lg text-slate-900 dark:text-white">$3.00</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">One-time payment for this document</p>
+</div>
+</label>
+<!-- Option 2 (Best Value) -->
+<label class="relative flex items-start p-4 rounded-xl border-2 border-primary bg-primary/5 dark:bg-primary/10 cursor-pointer group shadow-sm">
+<div class="absolute -top-3 right-4 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">
+                                Best Value
+                            </div>
+<input checked="" class="mt-1 w-4 h-4 text-primary border-slate-300 focus:ring-primary dark:bg-slate-700 dark:border-slate-500" name="pricing" type="radio"/>
+<div class="ml-3 flex-1">
+<div class="flex justify-between items-center">
+<span class="font-semibold text-slate-900 dark:text-white">Lifetime Access</span>
+<div class="flex flex-col items-end">
+<span class="font-bold text-lg text-slate-900 dark:text-white">$9.00</span>
+<span class="text-[10px] text-green-600 dark:text-green-400 font-medium">Save 60%</span>
+</div>
+</div>
+<p class="text-xs text-slate-600 dark:text-slate-300 mt-1">Unlimited exports for all historical reports</p>
+</div>
+</label>
+<!-- Features List -->
+<ul class="mt-2 space-y-2">
+<li class="flex items-center text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-green-500 text-[16px] mr-2">check</span>
+                                Full symptom analysis &amp; charts
+                            </li>
+<li class="flex items-center text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-green-500 text-[16px] mr-2">check</span>
+                                Doctor-ready PDF format
+                            </li>
+<li class="flex items-center text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-green-500 text-[16px] mr-2">check</span>
+                                Secure &amp; encrypted data
+                            </li>
+</ul>
+<!-- CTA Button -->
+<button class="mt-2 w-full bg-primary hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-lg shadow-lg shadow-blue-500/20 transition-all flex items-center justify-center gap-2 group/btn">
+<span class="material-symbols-outlined text-[20px] group-hover/btn:scale-110 transition-transform">lock_open</span>
+                            Unlock Now
+                        </button>
+<!-- Trust Signals -->
+<div class="mt-2 flex flex-col items-center gap-2">
+<p class="text-[10px] text-slate-400 dark:text-slate-500 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+                                Secured with 256-bit SSL encryption
+                            </p>
+<div class="flex items-center gap-3 opacity-60 grayscale hover:grayscale-0 transition-all duration-300">
+<!-- Using placeholder icons for payment methods to avoid broken external links, styled with Tailwind -->
+<div class="h-5 w-8 bg-slate-200 dark:bg-slate-700 rounded flex items-center justify-center text-[8px] font-bold text-slate-500">VISA</div>
+<div class="h-5 w-8 bg-slate-200 dark:bg-slate-700 rounded flex items-center justify-center text-[8px] font-bold text-slate-500">MC</div>
+<div class="h-5 w-8 bg-slate-200 dark:bg-slate-700 rounded flex items-center justify-center text-[8px] font-bold text-slate-500">AMEX</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Right Sidebar (Sticky/Fixed) -->
+<aside class="w-80 bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 flex flex-col z-20 shadow-xl hidden lg:flex">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800">
+<h3 class="text-slate-900 dark:text-white text-base font-semibold mb-1">Actions</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Tools for this report</p>
+</div>
+<div class="p-6 flex-1 flex flex-col gap-4">
+<!-- Preview Mode Indicator -->
+<div class="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-900/50 rounded-lg p-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-amber-600 dark:text-amber-500 mt-0.5 text-[20px]">visibility</span>
+<div>
+<p class="text-sm font-semibold text-amber-800 dark:text-amber-400">Preview Mode</p>
+<p class="text-xs text-amber-700/80 dark:text-amber-500/80 mt-1">Export features are limited until the report is unlocked.</p>
+</div>
+</div>
+<!-- Disabled Actions -->
+<div class="space-y-3 mt-2">
+<button class="w-full flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed group relative overflow-hidden">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+<span class="font-medium text-sm">Export PDF</span>
+</div>
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<!-- Hover tooltip effect for disabled button -->
+<div class="absolute inset-0 bg-white/50 dark:bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-200">Unlock to use</span>
+</div>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed group relative overflow-hidden">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">content_copy</span>
+<span class="font-medium text-sm">Copy Summary</span>
+</div>
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<!-- Hover tooltip effect for disabled button -->
+<div class="absolute inset-0 bg-white/50 dark:bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-200">Unlock to use</span>
+</div>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed group relative overflow-hidden">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined">share</span>
+<span class="font-medium text-sm">Share with Doctor</span>
+</div>
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<!-- Hover tooltip effect for disabled button -->
+<div class="absolute inset-0 bg-white/50 dark:bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[1px]">
+<span class="text-xs font-bold text-slate-700 dark:text-slate-200">Unlock to use</span>
+</div>
+</button>
+</div>
+<div class="mt-auto">
+<div class="p-4 rounded-xl bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20">
+<div class="flex items-start gap-3">
+<div class="min-w-8 h-8 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center shadow-sm text-primary">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</div>
+<div>
+<p class="text-xs font-bold text-slate-800 dark:text-slate-200">HIPAA Compliant</p>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1 leading-snug">
+                                    Your health data is encrypted and never shared without your explicit consent.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Mobile Sticky Footer for Actions (Visible only on small screens) -->
+<div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-4 z-40 flex gap-3">
+<button class="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-400 rounded-lg py-3 font-medium text-sm flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+                Export PDF
+            </button>
+<button class="flex-1 bg-primary text-white rounded-lg py-3 font-bold text-sm">
+                Unlock Now
+            </button>
+</div>
+</div>
+</body></html>

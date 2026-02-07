@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PainSignal - Validate Product Ideas from Reddit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-50 font-display antialiased overflow-x-hidden">
+<div class="relative flex min-h-screen w-full flex-col group/design-root">
+<!-- Header -->
+<header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="mx-auto max-w-[1200px] px-4 md:px-8">
+<div class="flex h-16 items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
+<span class="material-symbols-outlined text-[20px]">radar</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">PainSignal</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary transition-colors" href="#how-it-works">How it works</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary transition-colors" href="#">Pricing</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-300 dark:hover:text-primary transition-colors" href="#">Login</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex h-9 items-center justify-center rounded-lg bg-primary px-4 text-sm font-bold text-white transition-transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-background-dark">
+                            Get Started
+                        </button>
+<button class="flex md:hidden h-9 w-9 items-center justify-center rounded-lg text-slate-900 dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative overflow-hidden py-16 md:py-24 lg:py-32">
+<div class="absolute top-0 left-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-primary/20 blur-[100px] opacity-50 dark:opacity-20 pointer-events-none"></div>
+<div class="mx-auto max-w-[1200px] px-4 md:px-8">
+<div class="flex flex-col items-center text-center gap-8 md:gap-10">
+<div class="inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-medium text-slate-600 shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+<span class="flex h-2 w-2 rounded-full bg-primary mr-2"></span>
+                            Now analysing 50k+ daily comments
+                        </div>
+<div class="max-w-[800px] space-y-4">
+<h1 class="text-4xl font-black leading-[1.1] tracking-tighter text-slate-900 dark:text-white md:text-6xl lg:text-7xl">
+                                Find real problems people are <span class="text-primary">already complaining</span> about
+                            </h1>
+<p class="mx-auto max-w-[600px] text-lg text-slate-600 dark:text-slate-400 md:text-xl leading-relaxed">
+                                Stop guessing. PainSignal scans Reddit communities to extract validated product ideas from genuine user frustrations.
+                            </p>
+</div>
+<div class="flex flex-col w-full sm:flex-row items-center justify-center gap-4">
+<button class="h-12 w-full sm:w-auto min-w-[160px] rounded-lg bg-primary px-8 text-base font-bold text-white shadow-lg shadow-primary/25 transition-all hover:bg-blue-600 hover:-translate-y-0.5 active:translate-y-0">
+                                Analyze Reddit
+                            </button>
+<button class="h-12 w-full sm:w-auto min-w-[160px] rounded-lg border border-slate-200 bg-white px-8 text-base font-bold text-slate-700 transition-all hover:bg-slate-50 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+                                View Demo
+                            </button>
+</div>
+<div class="pt-8 w-full max-w-[1000px]">
+<div class="relative rounded-xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900 overflow-hidden aspect-[16/9] md:aspect-[2/1]">
+<div class="absolute inset-0 bg-gradient-to-t from-background-light via-transparent to-transparent z-10 dark:from-background-dark"></div>
+<div class="w-full h-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-300 dark:text-slate-600" data-alt="Dashboard interface displaying data analytics charts and lists of reddit comments" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCL3YZqwVr32doBYD2soQfMeiMb7mDIGnb4hLCEAmAEbpyD159kBvPA4rHAagUuqB6BpkiqNQc8QIiTV7NT1iqUkZHzhiUVEZAfV8Qs3tqjs6idats6yktfzhp7wt1rMFtaDMKpwse7tiPdcPQrpPZ6wzs0mtSji9qc_jlrhPkJ4imfev6UH48hTofZbES24tDV7thX-7dTbJMzVuF0e1EUdmeAaWjUOkchR7gnSiIah1-gauLduSFYnIcKZQt7hIbIpQSDP280_Dcr'); background-size: cover; background-position: center;">
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- How it works -->
+<section class="py-20 bg-white dark:bg-slate-900 border-y border-slate-100 dark:border-slate-800/50" id="how-it-works">
+<div class="mx-auto max-w-[1200px] px-4 md:px-8">
+<div class="flex flex-col gap-12 md:gap-16">
+<div class="text-center space-y-4 max-w-[720px] mx-auto">
+<h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl">
+                                From complaint to concept in 3 steps
+                            </h2>
+<p class="text-lg text-slate-600 dark:text-slate-400">
+                                Our AI analyzes thousands of comments to find the hidden gems within the noise.
+                            </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Step 1 -->
+<div class="group relative flex flex-col items-start gap-4 rounded-2xl border border-slate-100 bg-background-light p-8 transition-all hover:border-primary/20 hover:shadow-lg dark:border-slate-800 dark:bg-slate-800/50">
+<div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">search</span>
+</div>
+<div class="space-y-2">
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">1. Input</h3>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                        Choose your niche subreddit to target specific communities. We support over 50,000 active communities.
+                                    </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="group relative flex flex-col items-start gap-4 rounded-2xl border border-slate-100 bg-background-light p-8 transition-all hover:border-primary/20 hover:shadow-lg dark:border-slate-800 dark:bg-slate-800/50">
+<div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">psychology</span>
+</div>
+<div class="space-y-2">
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">2. Extract</h3>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                        AI identifies recurring pain points and frustrations, filtering out noise and low-effort complaints.
+                                    </p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="group relative flex flex-col items-start gap-4 rounded-2xl border border-slate-100 bg-background-light p-8 transition-all hover:border-primary/20 hover:shadow-lg dark:border-slate-800 dark:bg-slate-800/50">
+<div class="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-[28px]">lightbulb</span>
+</div>
+<div class="space-y-2">
+<h3 class="text-xl font-bold text-slate-900 dark:text-white">3. Ideate</h3>
+<p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                                        Get actionable product solutions based on real data. We generate validated feature lists for you.
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonial/Trust Section -->
+<section class="py-16">
+<div class="mx-auto max-w-[1200px] px-4 md:px-8 text-center">
+<p class="text-sm font-medium uppercase tracking-wider text-slate-500 mb-8">Trusted by Indie Hackers &amp; Product Managers</p>
+<div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-50 grayscale transition-all hover:grayscale-0 hover:opacity-100">
+<!-- Placeholder logos using text for simplicity as no SVGs provided for brands -->
+<span class="text-xl font-bold text-slate-800 dark:text-white">IndieHackers</span>
+<span class="text-xl font-bold text-slate-800 dark:text-white">ProductHunt</span>
+<span class="text-xl font-bold text-slate-800 dark:text-white">HackerNews</span>
+<span class="text-xl font-bold text-slate-800 dark:text-white">Gumroad</span>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-20">
+<div class="mx-auto max-w-[1000px] px-4 md:px-8">
+<div class="relative overflow-hidden rounded-3xl bg-primary px-6 py-16 text-center text-white shadow-2xl md:px-12 md:py-20">
+<!-- Abstract Background Pattern -->
+<div class="absolute top-0 left-0 -z-10 h-full w-full opacity-10">
+<svg class="h-full w-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0 100 C 20 0 50 0 100 100 Z" fill="white"></path>
+</svg>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-6">
+<h2 class="text-3xl font-black tracking-tight md:text-5xl">
+                                Ready to find your next idea?
+                            </h2>
+<p class="max-w-[600px] text-lg text-blue-100 md:text-xl">
+                                Join other indie hackers finding profitable niches today. Start analyzing your first subreddit for free.
+                            </p>
+<div class="mt-4 flex flex-col w-full sm:w-auto sm:flex-row gap-4">
+<button class="h-12 rounded-lg bg-white px-8 text-base font-bold text-primary transition-colors hover:bg-blue-50">
+                                    Start Analyzing for Free
+                                </button>
+</div>
+<p class="text-sm text-blue-200">No credit card required</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="border-t border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-slate-900">
+<div class="mx-auto max-w-[1200px] px-4 md:px-8">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="flex h-6 w-6 items-center justify-center rounded bg-primary text-white">
+<span class="material-symbols-outlined text-[16px]">radar</span>
+</div>
+<span class="text-lg font-bold text-slate-900 dark:text-white">PainSignal</span>
+</div>
+<div class="flex gap-8 text-sm font-medium text-slate-600 dark:text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<div class="text-sm text-slate-500 dark:text-slate-500">
+                        © 2024 PainSignal. All rights reserved.
+                    </div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

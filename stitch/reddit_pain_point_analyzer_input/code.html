@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reddit Pain Point Analyzer - PainSignal</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "primary-hover": "#0f6bd0",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e293b",
+                        "text-main-light": "#0d141b",
+                        "text-main-dark": "#e2e8f0",
+                        "text-secondary-light": "#4c739a",
+                        "text-secondary-dark": "#94a3b8",
+                        "border-light": "#e7edf3",
+                        "border-dark": "#334155",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col text-text-main-light dark:text-text-main-dark transition-colors duration-200">
+<!-- Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-6 py-4 bg-surface-light dark:bg-surface-dark sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">troubleshoot</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">PainSignal</h2>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Settings</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Account</a>
+</nav>
+<div class="h-6 w-px bg-border-light dark:bg-border-dark hidden md:block"></div>
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-9 px-4 bg-primary hover:bg-primary-hover transition-colors text-white text-sm font-bold shadow-sm ring-1 ring-inset ring-primary/10">
+<span>Log Out</span>
+</button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+<div class="w-full max-w-[640px] flex flex-col gap-8">
+<!-- Hero Text -->
+<div class="text-center space-y-3">
+<div class="inline-flex items-center justify-center p-2 bg-blue-50 dark:bg-blue-900/20 rounded-full mb-2">
+<span class="material-symbols-outlined text-primary text-xl">travel_explore</span>
+</div>
+<h1 class="text-3xl sm:text-4xl font-black tracking-tight text-text-main-light dark:text-white">
+                    Reddit Pain Point Analyzer
+                </h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-lg font-normal max-w-lg mx-auto leading-relaxed">
+                    Uncover hidden opportunities and user frustrations in seconds.
+                </p>
+</div>
+<!-- Form Container -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-[0_2px_12px_-4px_rgba(0,0,0,0.05)] dark:shadow-none border border-border-light dark:border-border-dark p-6 sm:p-8 space-y-6">
+<!-- Subreddits Input -->
+<div class="space-y-2">
+<label class="block text-sm font-bold text-text-main-light dark:text-white" for="subreddits">
+                        Target Subreddits
+                    </label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined text-[20px]">groups</span>
+</div>
+<input class="block w-full rounded-lg border-0 py-3 pl-10 pr-4 text-text-main-light dark:text-white bg-slate-50 dark:bg-slate-800 ring-1 ring-inset ring-border-light dark:ring-border-dark placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark focus:ring-2 focus:ring-inset focus:ring-primary sm:text-base sm:leading-6 transition-all" id="subreddits" name="subreddits" placeholder="e.g., r/startups, r/entrepreneur" type="text"/>
+</div>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Separate multiple subreddits with commas.</p>
+</div>
+<!-- Keywords Input -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block text-sm font-bold text-text-main-light dark:text-white" for="keywords">
+                            Filter by Keywords
+                        </label>
+<span class="text-xs font-medium text-text-secondary-light dark:text-text-secondary-dark bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">Optional</span>
+</div>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined text-[20px]">filter_alt</span>
+</div>
+<input class="block w-full rounded-lg border-0 py-3 pl-10 pr-4 text-text-main-light dark:text-white bg-slate-50 dark:bg-slate-800 ring-1 ring-inset ring-border-light dark:ring-border-dark placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark focus:ring-2 focus:ring-inset focus:ring-primary sm:text-base sm:leading-6 transition-all" id="keywords" name="keywords" placeholder="e.g. pricing, bugs, feature requests" type="text"/>
+</div>
+</div>
+<!-- Time Range Selector -->
+<div class="space-y-2">
+<label class="block text-sm font-bold text-text-main-light dark:text-white mb-2">
+                        Time Range
+                    </label>
+<div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="time-range" type="radio" value="7"/>
+<div class="flex items-center justify-center px-4 py-2 text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark rounded-md transition-all peer-checked:bg-white dark:peer-checked:bg-surface-dark peer-checked:text-primary peer-checked:shadow-sm">
+                                Last 7 Days
+                            </div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="time-range" type="radio" value="30"/>
+<div class="flex items-center justify-center px-4 py-2 text-sm font-medium text-text-secondary-light dark:text-text-secondary-dark rounded-md transition-all peer-checked:bg-white dark:peer-checked:bg-surface-dark peer-checked:text-primary peer-checked:shadow-sm">
+                                Last 30 Days
+                            </div>
+</label>
+</div>
+</div>
+<!-- Action Button -->
+<div class="pt-2">
+<button class="group w-full flex items-center justify-center gap-2 rounded-lg bg-primary px-8 py-3.5 text-base font-bold text-white shadow-sm hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50 disabled:cursor-not-allowed transition-all" disabled="" type="button">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+                        Analyze Pain Points
+                    </button>
+<!-- Privacy Note -->
+<div class="mt-4 flex items-center justify-center gap-2 text-xs text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span>We respect Reddit's API terms. Analysis is anonymous and secure.</span>
+</div>
+</div>
+</div>
+<!-- Bottom Helper -->
+<div class="text-center">
+<a class="text-sm font-medium text-primary hover:text-primary-hover flex items-center justify-center gap-1 group" href="#">
+                    Need help finding subreddits?
+                    <span class="material-symbols-outlined text-[16px] group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</main>
+</body></html>
